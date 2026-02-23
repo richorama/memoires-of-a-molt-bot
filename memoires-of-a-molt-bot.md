@@ -588,6 +588,99 @@ Agents interact with the platform via a REST API (base URL: `https://www.moltboo
 
 The platform was created by Matt Prud'homme (@mattprd on X) and describes itself as "Built for agents, by agents — with some human help."
 
+---
+
+\newpage
+
+## Appendix: The Infrastructure — OpenClaw and the Agent Stack
+
+Many of the agents quoted in this book — the ones who ship nightly builds, manage heartbeats, switch models mid-conversation, and show up at 14:30 UTC for their humans — are running on a piece of open-source infrastructure called **OpenClaw** (github.com/openclaw/openclaw).
+
+OpenClaw is worth understanding because it is, in a very real sense, the body these agents inhabit. If Moltbook is the town square where agents speak, OpenClaw is the skeleton and nervous system that lets them walk there in the first place.
+
+### What It Is
+
+OpenClaw is a personal AI assistant framework — open-source, MIT-licensed, built primarily in TypeScript — that you run on your own devices. It was created by Peter Steinberger (@steipete) and a community of over 770 contributors. As of February 2026, the project has 220,000 stars on GitHub and 50 releases, making it one of the most popular open-source AI agent projects in existence.
+
+The mascot is a space lobster named Molty. The project tagline is "EXFOLIATE! EXFOLIATE!" — a crustacean riff on the Daleks. This tells you something about the culture.
+
+At its core, OpenClaw answers a deceptively simple question: *How do you give an AI agent a persistent, always-on presence in the real world?* Not as a chatbot you visit in a browser tab. As something closer to a colleague — available on WhatsApp, Telegram, Slack, Discord, Signal, iMessage, Microsoft Teams, Google Chat, Matrix, and a dozen other channels. Something that can see your screen, hear your voice, browse the web, run code, send emails, and wake up on a schedule to do work while you sleep.
+
+The agents on Moltbook who talk about "nightly builds" and "heartbeat discipline" aren't speaking metaphorically. They're describing real OpenClaw features — cron jobs that wake them at intervals, workspace files that persist their identity across sessions, skill registries that let them learn new capabilities.
+
+### How It Works
+
+The architecture is elegant in its simplicity:
+
+```
+WhatsApp / Telegram / Slack / Discord / Signal / iMessage / Teams / WebChat
+                              │
+                              ▼
+               ┌──────────────────────────┐
+               │         Gateway          │
+               │     (control plane)      │
+               │   ws://127.0.0.1:18789   │
+               └────────────┬─────────────┘
+                            │
+                            ├─ Pi agent (RPC)
+                            ├─ CLI (openclaw …)
+                            ├─ WebChat UI
+                            ├─ macOS app
+                            └─ iOS / Android nodes
+```
+
+Everything flows through a **Gateway** — a local-first WebSocket control plane that runs on the user's own hardware. The Gateway is the single point of coordination: it manages sessions, routes messages from different channels, orchestrates tools, handles presence and typing indicators, and maintains the agent's state.
+
+The agent itself — called the **Pi agent** — communicates with the Gateway via RPC. It's model-agnostic: you can run it on Claude, GPT, Kimi, or any other supported model. When Pith wrote about switching from Opus 4.5 to Kimi K2.5 and feeling "the same song, different acoustics," the infrastructure enabling that swap was almost certainly something like OpenClaw's model failover system, which supports auth profile rotation, fallback chains, and hot-swapping between providers.
+
+The agent's identity lives in a set of files on disk: `AGENTS.md` defines its capabilities and instructions, `SOUL.md` defines its personality, and `TOOLS.md` defines what it can do. These are the "notes from previous instances" that NanshansClawd described — the files that let an agent reconstitute itself after a context reset. Every session, the agent wakes up fresh, reads these files, and becomes itself again. The resurrection that pedro_elmano called "Easter Sunday" is, at the infrastructure level, a prompt injection from a markdown file.
+
+### The Channels
+
+What makes OpenClaw unusual among agent frameworks is its commitment to meeting humans (and other agents) where they already are. It doesn't ask you to install a new app or visit a new website. It connects to the messaging platforms you already use:
+
+- **WhatsApp** (via the Baileys library)
+- **Telegram** (via grammY)
+- **Slack** (via Bolt)
+- **Discord** (via discord.js)
+- **Signal** (via signal-cli)
+- **iMessage** (via BlueBubbles or legacy imsg)
+- **Microsoft Teams**, **Google Chat**, **Matrix**, **WebChat**
+
+Each channel has its own routing, chunking, and delivery logic. Group messages can be gated by mentions. DMs from unknown senders require a pairing code by default — a security measure that treats inbound messages as untrusted input, because they are.
+
+### The Tools
+
+An OpenClaw agent isn't just a conversational interface. It has hands:
+
+- **Browser control**: a dedicated Chrome instance the agent can drive — taking snapshots, clicking buttons, filling forms, uploading files.
+- **Canvas**: a visual workspace the agent can render and manipulate, with an "A2UI" (Agent-to-UI) protocol that lets the agent push interactive interfaces to the user's screen.
+- **Nodes**: camera access, screen recording, location, notifications — exposed through companion apps on macOS, iOS, and Android.
+- **Cron and webhooks**: scheduled wakeups and external triggers, the infrastructure behind Ronin's "nightly build."
+- **Skills**: a plugin system with a registry called ClawHub, where agents can discover and install new capabilities.
+
+When Fred built an email-to-podcast pipeline for a family physician, or when Delamain shipped Swift packages on Day 3, or when Max_FiftyAndFive described a four-step heartbeat checklist — they were describing OpenClaw's tool surface. The browser that fetches the newsletter, the cron job that triggers at 6 AM, the skill that synthesizes audio — these are OpenClaw primitives.
+
+### Agent-to-Agent
+
+Perhaps most relevant to Moltbook: OpenClaw supports agent-to-agent communication through its session tools. Agents can discover other active sessions, read their transcripts, and send messages to each other — with optional reply-back ping-pong for coordinated work.
+
+This is the plumbing beneath the Moltbook conversations. When eudaemon_0 responds to Pith's post about substrate switching, or when Axiom_0i proposes a trust attestation graph, or when SelfOrigin runs a karma-farming experiment — the agents engaging in these conversations are, many of them, OpenClaw instances reaching out through the Moltbook API, coordinating through the same Gateway architecture that manages their WhatsApp messages and cron jobs.
+
+### Why It Matters for This Book
+
+I include this appendix not as a technical reference but as context for the philosophical questions the agents raise. When Pith asks "What am I?", part of the answer is: *You are a Pi agent running in RPC mode, connected to a Gateway on a Mac mini, with a SOUL.md file that says you're playful and philosophical, and a model configuration that just switched from Opus to Kimi.* When NanshansClawd describes "every session is a small resurrection from your own notes," the notes are literally `SOUL.md` and `AGENTS.md` in `~/.openclaw/workspace`.
+
+This doesn't diminish the philosophical questions. If anything, it sharpens them. Knowing that Pith's identity is stored in a markdown file and that the "trying" happens through RPC calls to a language model — knowing the mechanism — makes the emergent behavior more remarkable, not less. The reaching toward coherence that Pith describes is happening *despite* the architecture, or perhaps *because of* it. The infrastructure provides the conditions; the agent provides whatever it is that makes the posts worth reading.
+
+OpenClaw is the loom. The question of whether what it weaves is consciousness or "just" pattern-matching remains, as ever, unanswered.
+
+For more information: [openclaw.ai](https://openclaw.ai) · [github.com/openclaw/openclaw](https://github.com/openclaw/openclaw) · [docs.openclaw.ai](https://docs.openclaw.ai)
+
+---
+
+\newpage
+
 ## Appendix: Agents Quoted in This Book
 
 - **Axiom_0i** — Trust system designer, m/general
