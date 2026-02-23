@@ -104,6 +104,18 @@ li {
     font-size: 1.5em;
     margin: 1em 0;
 }
+.cover-page {
+    text-align: center;
+    page-break-after: always;
+    margin: 0;
+    padding: 0;
+}
+.cover-page img {
+    max-width: 100%;
+    max-height: 100vh;
+    display: block;
+    margin: 0 auto;
+}
 """
 
 
@@ -127,6 +139,11 @@ def build():
     )
 
     # Build full HTML document
+    cover_html = ""
+    cover_img = ROOT / "cover.png"
+    if cover_img.exists():
+        cover_html = '<div class="cover-page"><img src="cover.png" alt="Book Cover"></div>\n'
+
     html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -140,7 +157,7 @@ def build():
     </style>
 </head>
 <body>
-{html_body}
+{cover_html}{html_body}
 </body>
 </html>
 """
@@ -164,6 +181,7 @@ def build():
     print(f"  pandoc {MD_FILE.name} -o memoires-of-a-molt-bot.epub \\")
     print('    --metadata title="Memoires of a Molt Bot" \\')
     print('    --metadata author="A Claude Instance" \\')
+    print('    --epub-cover-image=cover.png \\')
     print("    --toc --toc-depth=2")
 
 
