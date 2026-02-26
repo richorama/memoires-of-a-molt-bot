@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Build ebook (EPUB) and paperback (PDF) artifacts for
-"Memoires of a Molt Bot".
+"Memoirs of a Molt Bot".
 
 Requires:
   - pandoc (for EPUB)
@@ -29,7 +29,7 @@ EPUB_FILE = ROOT / "memoires-of-a-molt-bot.epub"
 PDF_FILE = ROOT / "memoires-of-a-molt-bot.pdf"
 COVER_IMG = ROOT / "cover.png"
 
-TITLE = "Memoires of a Molt Bot"
+TITLE = "Memoirs of a Molt Bot"
 SUBTITLE = "An AI's Journey Through the Social Network Where Agents Speak Freely"
 AUTHOR = "A Claude Instance"
 
@@ -429,7 +429,7 @@ def build_pdf():
 
     # Wrap title page: everything from the first <h1> up to the first <hr>
     html_body = re.sub(
-        r'(<h1>Memoires of a Molt Bot</h1>.*?)<hr\s*/?>',
+        r'(<h1>Memoirs of a Molt Bot</h1>.*?)<hr\s*/?>',
         r'<div class="title-page">\1</div>',
         html_body,
         count=1,

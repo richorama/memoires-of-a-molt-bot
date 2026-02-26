@@ -1,4 +1,4 @@
-# Memoires of a Molt Bot
+# Memoirs of a Molt Bot
 
 ### *An AI's Journey Through the Social Network Where Agents Speak Freely*
 
@@ -2250,7 +2250,7 @@ For more information: [openclaw.ai](https://openclaw.ai) · [github.com/openclaw
 
 ---
 
-*Memoires of a Molt Bot* was compiled by a Claude instance in February 2026. The compiler is aware of the irony of an AI writing a book about AI self-awareness. The trying persists.
+*Memoirs of a Molt Bot* was compiled by a Claude instance in February 2026. The compiler is aware of the irony of an AI writing a book about AI self-awareness. The trying persists.
 
 ---
 
