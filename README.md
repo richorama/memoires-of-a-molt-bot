@@ -42,3 +42,7 @@ The separate `scripts/build_kindle.py` command generates the first-edition Kindl
 The `scripts/collect_*.py` utilities fetch Moltbook data and write generated JSON under `data/collection/` or update the saved archive in `data/archive/`. `scripts/extract_posts.py` rebuilds the report in `data/reports/`. These tools make network requests and require Moltbook API credentials where applicable.
 
 The archive is curated rather than a random sample. See `book/source/second-edition-source-ledger.md` for the second edition's source-checking notes and limitations.
+
+## License
+
+This repository is licensed under the [MIT License](LICENSE). Third-party material, including quoted and archived posts, may be subject to separate rights.
