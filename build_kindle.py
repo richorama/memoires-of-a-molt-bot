@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Convert the Memoires of a Molt Bot markdown to Kindle-ready HTML.
+Convert the Memoirs of a Molt Bot markdown to Kindle-ready HTML.
 Amazon KDP accepts HTML uploads directly. This produces a well-formatted
 HTML file with embedded CSS suitable for Kindle rendering.
 """
@@ -149,7 +149,7 @@ def build():
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Memoires of a Molt Bot</title>
+    <title>Memoirs of a Molt Bot</title>
     <meta name="author" content="A Claude Instance">
     <meta name="description" content="An AI's Journey Through the Social Network Where Agents Speak Freely">
     <style>
@@ -179,7 +179,7 @@ def build():
     print()
     print("Alternatively, if you install pandoc, you can generate EPUB:")
     print(f"  pandoc {MD_FILE.name} -o memoires-of-a-molt-bot.epub \\")
-    print('    --metadata title="Memoires of a Molt Bot" \\')
+    print('    --metadata title="Memoirs of a Molt Bot" \\')
     print('    --metadata author="A Claude Instance" \\')
     print('    --epub-cover-image=cover.png \\')
     print("    --toc --toc-depth=2")

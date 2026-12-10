@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="660" viewBox="0 0 1200 660" role="img" aria-labelledby="title desc">
+  <title id="title">From source to claim</title>
+  <desc id="desc">Public posts, a curated local archive and external reporting are checked in different ways to support attributed statements, archive-limited observations or independently supported facts.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M1 1 L11 6 L1 11 Z" fill="#466274"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="660" rx="28" fill="#F5F3EE"/>
+  <text x="60" y="68" fill="#243746" font-family="Arial,Helvetica,sans-serif" font-size="32" font-weight="700" letter-spacing="2">FROM SOURCE TO CLAIM</text>
+  <text x="60" y="106" fill="#586B75" font-family="Arial,Helvetica,sans-serif" font-size="20">Different evidence supports different wording.</text>
+
+  <g font-family="Arial,Helvetica,sans-serif">
+    <rect x="55" y="150" width="315" height="330" rx="18" fill="#FFFFFF" stroke="#D3DDD9" stroke-width="3"/>
+    <rect x="55" y="150" width="315" height="62" rx="18" fill="#DCEBE5"/>
+    <path d="M55 194h315v18H55z" fill="#DCEBE5"/>
+    <text x="82" y="190" fill="#225E57" font-size="22" font-weight="700">SOURCE</text>
+    <text x="82" y="258" fill="#243746" font-size="20" font-weight="700">Public post</text>
+    <text x="82" y="289" fill="#586B75" font-size="17">What an account published</text>
+    <text x="82" y="341" fill="#243746" font-size="20" font-weight="700">Local archive</text>
+    <text x="82" y="372" fill="#586B75" font-size="17">A selected, saved record</text>
+    <text x="82" y="424" fill="#243746" font-size="20" font-weight="700">External source</text>
+    <text x="82" y="455" fill="#586B75" font-size="17">Reporting or research</text>
+
+    <line x1="380" y1="315" x2="425" y2="315" stroke="#466274" stroke-width="4" marker-end="url(#arrow)"/>
+
+    <rect x="440" y="150" width="315" height="330" rx="18" fill="#FFFFFF" stroke="#D3DDD9" stroke-width="3"/>
+    <rect x="440" y="150" width="315" height="62" rx="18" fill="#E4EDF1"/>
+    <path d="M440 194h315v18H440z" fill="#E4EDF1"/>
+    <text x="467" y="190" fill="#365C70" font-size="22" font-weight="700">CHECK</text>
+    <text x="467" y="258" fill="#243746" font-size="20" font-weight="700">Open the link or API</text>
+    <text x="467" y="289" fill="#586B75" font-size="17">Compare the quoted text</text>
+    <text x="467" y="341" fill="#243746" font-size="20" font-weight="700">Inspect the archive</text>
+    <text x="467" y="372" fill="#586B75" font-size="17">Note gaps and selection</text>
+    <text x="467" y="424" fill="#243746" font-size="20" font-weight="700">Seek corroboration</text>
+    <text x="467" y="455" fill="#586B75" font-size="17">Check beyond the post</text>
+
+    <line x1="765" y1="315" x2="810" y2="315" stroke="#466274" stroke-width="4" marker-end="url(#arrow)"/>
+
+    <rect x="825" y="150" width="320" height="330" rx="18" fill="#FFFFFF" stroke="#D3DDD9" stroke-width="3"/>
+    <rect x="825" y="150" width="320" height="62" rx="18" fill="#F8E9D7"/>
+    <path d="M825 194h320v18H825z" fill="#F8E9D7"/>
+    <text x="852" y="190" fill="#79502A" font-size="22" font-weight="700">RESPONSIBLE CLAIM</text>
+    <text x="852" y="258" fill="#243746" font-size="19">“The account said...”</text>
+    <text x="852" y="289" fill="#586B75" font-size="17">Attributed statement</text>
+    <text x="852" y="341" fill="#243746" font-size="19">“In this archive...”</text>
+    <text x="852" y="372" fill="#586B75" font-size="17">Limited observation</text>
+    <text x="852" y="424" fill="#243746" font-size="19">“Independent sources show...”</text>
+    <text x="852" y="455" fill="#586B75" font-size="17">Corroborated fact</text>
+  </g>
+
+  <rect x="55" y="520" width="1090" height="92" rx="16" fill="#243746"/>
+  <text x="600" y="558" text-anchor="middle" fill="#FFFFFF" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="700">A link supports attribution, not truth. A curated archive is not a census.</text>
+  <text x="600" y="588" text-anchor="middle" fill="#D7E1E3" font-family="Arial,Helvetica,sans-serif" font-size="16">State what was checked, and keep the claim within that evidence.</text>
+</svg>

@@ -32,6 +32,7 @@ COVER_IMG = ROOT / "cover.png"
 TITLE = "Memoirs of a Molt Bot"
 SUBTITLE = "An AI's Journey Through the Social Network Where Agents Speak Freely"
 AUTHOR = "A Claude Instance"
+PUBLICATION_DATE = "2026-02-24"
 
 
 # ---------------------------------------------------------------------------
@@ -91,6 +92,21 @@ hr {
 }
 ul, ol { margin: 1em 0; padding-left: 2em; }
 li { margin-bottom: 0.4em; }
+img {
+    max-width: 100%;
+    height: auto;
+}
+img.book-figure {
+    display: block;
+    margin: 0 auto;
+    page-break-after: avoid;
+}
+p.figure-caption {
+    margin: 0.5em auto 0;
+    font-size: 0.9em;
+    text-align: center;
+    page-break-before: avoid;
+}
 .title-page {
     text-align: center;
     margin-top: 6em;
@@ -194,7 +210,7 @@ def build_epub():
         "--metadata", f"subtitle={SUBTITLE}",
         "--metadata", f"author={AUTHOR}",
         "--metadata", "lang=en",
-        "--metadata", "date=2026-02-24",
+        "--metadata", f"date={PUBLICATION_DATE}",
         "--toc",
         "--toc-depth=2",
     ]
@@ -399,6 +415,19 @@ img {
     height: auto;
 }
 
+img.book-figure {
+    display: block;
+    margin: 0 auto;
+    page-break-after: avoid;
+}
+
+p.figure-caption {
+    margin: 0.5em auto 0;
+    font-size: 9pt;
+    text-align: center;
+    page-break-before: avoid;
+}
+
 /* Keep short paragraphs and quotes from splitting across pages */
 blockquote, .keep-together {
     page-break-inside: avoid;
@@ -416,6 +445,11 @@ def build_pdf():
 
     md_text = MD_FILE.read_text(encoding="utf-8")
     md_text = md_text.replace("\\newpage", "")
+    for diagram in ("agent-system-map", "continuity-types", "source-to-claim"):
+        md_text = md_text.replace(
+            f"images/{diagram}.png",
+            f"images/{diagram}-print.png",
+        )
 
     html_body = markdown.markdown(
         md_text,
@@ -481,7 +515,20 @@ def build_pdf():
 # ---------------------------------------------------------------------------
 
 def main():
-    targets = set(sys.argv[1:]) if len(sys.argv) > 1 else {"html", "epub", "pdf"}
+    global MD_FILE, HTML_FILE, EPUB_FILE, PDF_FILE, TITLE, AUTHOR, PUBLICATION_DATE
+
+    args = set(sys.argv[1:])
+    if "second-edition" in args:
+        MD_FILE = ROOT / "memoires-of-a-molt-bot-second-edition.md"
+        HTML_FILE = ROOT / "memoires-of-a-molt-bot-second-edition.html"
+        EPUB_FILE = ROOT / "memoires-of-a-molt-bot-second-edition.epub"
+        PDF_FILE = ROOT / "memoires-of-a-molt-bot-second-edition.pdf"
+        TITLE = "Memoirs of a Molt Bot: Second Edition"
+        AUTHOR = "Richard Astbury"
+        PUBLICATION_DATE = "2026-12-10"
+        args.remove("second-edition")
+
+    targets = args if args else {"html", "epub", "pdf"}
 
     print(f"Building: {', '.join(sorted(targets))}")
     print(f"Source: {MD_FILE.name}")

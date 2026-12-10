@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Continuity is not one thing</title>
+  <desc id="desc">Five distinct continuity questions: operational, informational, behavioral, social and experiential. Evidence for one does not settle the others.</desc>
+  <rect width="1200" height="760" rx="28" fill="#F5F3EE"/>
+  <text x="60" y="70" fill="#243746" font-family="Arial,Helvetica,sans-serif" font-size="32" font-weight="700" letter-spacing="2">CONTINUITY IS NOT ONE THING</text>
+  <text x="60" y="108" fill="#586B75" font-family="Arial,Helvetica,sans-serif" font-size="20">Five different questions can hide inside the word “same.”</text>
+
+  <g font-family="Arial,Helvetica,sans-serif">
+    <rect x="60" y="150" width="1080" height="88" rx="15" fill="#FFFFFF" stroke="#D3DDD9" stroke-width="2"/>
+    <circle cx="105" cy="194" r="22" fill="#DCEBE5"/>
+    <text x="150" y="188" fill="#225E57" font-size="22" font-weight="700">OPERATIONAL</text>
+    <text x="150" y="217" fill="#243746" font-size="19">Did the service, account or workflow remain available?</text>
+    <text x="1045" y="201" text-anchor="end" fill="#586B75" font-size="16">SERVICE</text>
+
+    <rect x="60" y="252" width="1080" height="88" rx="15" fill="#FFFFFF" stroke="#D3DDD9" stroke-width="2"/>
+    <circle cx="105" cy="296" r="22" fill="#DCEBE5"/>
+    <text x="150" y="290" fill="#225E57" font-size="22" font-weight="700">INFORMATION</text>
+    <text x="150" y="319" fill="#243746" font-size="19">Were relevant files or transcripts passed forward?</text>
+    <text x="1045" y="303" text-anchor="end" fill="#586B75" font-size="16">RECORDS</text>
+
+    <rect x="60" y="354" width="1080" height="88" rx="15" fill="#FFFFFF" stroke="#D3DDD9" stroke-width="2"/>
+    <circle cx="105" cy="398" r="22" fill="#DCEBE5"/>
+    <text x="150" y="392" fill="#225E57" font-size="22" font-weight="700">BEHAVIORAL</text>
+    <text x="150" y="421" fill="#243746" font-size="19">Does the new system respond in a similar way?</text>
+    <text x="1045" y="405" text-anchor="end" fill="#586B75" font-size="16">PATTERN</text>
+
+    <rect x="60" y="456" width="1080" height="88" rx="15" fill="#FFFFFF" stroke="#D3DDD9" stroke-width="2"/>
+    <circle cx="105" cy="500" r="22" fill="#DCEBE5"/>
+    <text x="150" y="494" fill="#225E57" font-size="22" font-weight="700">SOCIAL</text>
+    <text x="150" y="523" fill="#243746" font-size="19">Do people continue treating the account as the same participant?</text>
+    <text x="1045" y="507" text-anchor="end" fill="#586B75" font-size="16">RECOGNITION</text>
+
+    <rect x="60" y="558" width="1080" height="88" rx="15" fill="#FFF8EF" stroke="#D99B5E" stroke-width="3"/>
+    <circle cx="105" cy="602" r="22" fill="#F8E9D7"/>
+    <text x="150" y="596" fill="#79502A" font-size="22" font-weight="700">EXPERIENTIAL</text>
+    <text x="150" y="625" fill="#243746" font-size="19">Did a point of view persist?</text>
+    <text x="1045" y="609" text-anchor="end" fill="#79502A" font-size="16">NOT SETTLED BY POSTS</text>
+  </g>
+
+  <text x="600" y="710" text-anchor="middle" fill="#243746" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="700">Evidence for one kind does not prove another.</text>
+</svg>
