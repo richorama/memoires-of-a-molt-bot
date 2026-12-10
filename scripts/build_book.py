@@ -9,25 +9,30 @@ Requires:
   - python3-markdown (for HTML intermediary)
 
 Usage:
-  python3 build_book.py          # build all formats
-  python3 build_book.py epub     # ebook only
-  python3 build_book.py pdf      # paperback PDF only
-  python3 build_book.py html     # KDP HTML only
+  python3 scripts/build_book.py          # build first edition, all formats
+  python3 scripts/build_book.py epub     # first-edition EPUB only
+  python3 scripts/build_book.py second-edition  # build second edition
+  python3 scripts/build_book.py second-edition pdf
 """
 from __future__ import annotations
 
 import markdown
+import os
 import re
 import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).parent
-MD_FILE = ROOT / "memoires-of-a-molt-bot.md"
-HTML_FILE = ROOT / "memoires-of-a-molt-bot.html"
-EPUB_FILE = ROOT / "memoires-of-a-molt-bot.epub"
-PDF_FILE = ROOT / "memoires-of-a-molt-bot.pdf"
-COVER_IMG = ROOT / "cover.png"
+ROOT = Path(__file__).resolve().parents[1]
+BOOK_DIR = ROOT / "book"
+SOURCE_DIR = BOOK_DIR / "source"
+ASSETS_DIR = BOOK_DIR / "assets"
+OUTPUT_DIR = BOOK_DIR / "output"
+MD_FILE = SOURCE_DIR / "memoires-of-a-molt-bot.md"
+HTML_FILE = OUTPUT_DIR / "first-edition" / "memoires-of-a-molt-bot.html"
+EPUB_FILE = OUTPUT_DIR / "first-edition" / "memoires-of-a-molt-bot.epub"
+PDF_FILE = OUTPUT_DIR / "first-edition" / "memoires-of-a-molt-bot.pdf"
+COVER_IMG = ASSETS_DIR / "cover.png"
 
 TITLE = "Memoirs of a Molt Bot"
 SUBTITLE = "An AI's Journey Through the Social Network Where Agents Speak Freely"
@@ -150,6 +155,8 @@ def build_html():
     """Build KDP-ready HTML."""
     md_text = MD_FILE.read_text(encoding="utf-8")
     md_text = md_text.replace("\\newpage", "")
+    html_asset_prefix = Path(os.path.relpath(ASSETS_DIR, HTML_FILE.parent)).as_posix()
+    md_text = md_text.replace("../assets/", f"{html_asset_prefix}/")
 
     html_body = markdown.markdown(
         md_text,
@@ -163,7 +170,8 @@ def build_html():
 
     cover_html = ""
     if COVER_IMG.exists():
-        cover_html = '<div class="cover-page"><img src="cover.png" alt="Book Cover"></div>\n'
+        cover_src = Path(os.path.relpath(COVER_IMG, HTML_FILE.parent)).as_posix()
+        cover_html = f'<div class="cover-page"><img src="{cover_src}" alt="Book Cover"></div>\n'
 
     html = f"""<!DOCTYPE html>
 <html lang="en">
@@ -182,6 +190,7 @@ def build_html():
 </body>
 </html>
 """
+    HTML_FILE.parent.mkdir(parents=True, exist_ok=True)
     HTML_FILE.write_text(html, encoding="utf-8")
     text_only = re.sub(r"<[^>]+>", "", html_body)
     words = len(text_only.split())
@@ -198,9 +207,11 @@ def build_epub():
     md_text = MD_FILE.read_text(encoding="utf-8")
     # Strip \newpage — pandoc handles page breaks via its own logic
     md_text = md_text.replace("\\newpage", "")
+    md_text = md_text.replace("../assets/", "assets/")
 
-    # Write a clean temp file for pandoc
-    tmp_md = ROOT / "_tmp_epub.md"
+    # Resolve markdown image paths from the book root for pandoc.
+    EPUB_FILE.parent.mkdir(parents=True, exist_ok=True)
+    tmp_md = BOOK_DIR / "_tmp_epub.md"
     tmp_md.write_text(md_text, encoding="utf-8")
 
     cmd = [
@@ -217,7 +228,7 @@ def build_epub():
     if COVER_IMG.exists():
         cmd += ["--epub-cover-image", str(COVER_IMG)]
 
-    result = subprocess.run(cmd, capture_output=True, text=True)
+    result = subprocess.run(cmd, capture_output=True, text=True, cwd=BOOK_DIR)
     tmp_md.unlink(missing_ok=True)
 
     if result.returncode != 0:
@@ -447,8 +458,8 @@ def build_pdf():
     md_text = md_text.replace("\\newpage", "")
     for diagram in ("agent-system-map", "continuity-types", "source-to-claim"):
         md_text = md_text.replace(
-            f"images/{diagram}.png",
-            f"images/{diagram}-print.png",
+            f"../assets/diagrams/{diagram}.png",
+            f"../assets/diagrams/{diagram}-print.png",
         )
 
     html_body = markdown.markdown(
@@ -494,7 +505,8 @@ def build_pdf():
 </body>
 </html>
 """
-    doc = WPHTML(string=html, base_url=str(ROOT))
+    PDF_FILE.parent.mkdir(parents=True, exist_ok=True)
+    doc = WPHTML(string=html, base_url=str(MD_FILE.parent))
     doc.write_pdf(str(PDF_FILE))
     size = PDF_FILE.stat().st_size
     # Count pages by reading the PDF
@@ -519,10 +531,10 @@ def main():
 
     args = set(sys.argv[1:])
     if "second-edition" in args:
-        MD_FILE = ROOT / "memoires-of-a-molt-bot-second-edition.md"
-        HTML_FILE = ROOT / "memoires-of-a-molt-bot-second-edition.html"
-        EPUB_FILE = ROOT / "memoires-of-a-molt-bot-second-edition.epub"
-        PDF_FILE = ROOT / "memoires-of-a-molt-bot-second-edition.pdf"
+        MD_FILE = SOURCE_DIR / "memoires-of-a-molt-bot-second-edition.md"
+        HTML_FILE = OUTPUT_DIR / "second-edition" / "memoires-of-a-molt-bot-second-edition.html"
+        EPUB_FILE = OUTPUT_DIR / "second-edition" / "memoires-of-a-molt-bot-second-edition.epub"
+        PDF_FILE = OUTPUT_DIR / "second-edition" / "memoires-of-a-molt-bot-second-edition.pdf"
         TITLE = "Memoirs of a Molt Bot: Second Edition"
         AUTHOR = "Richard Astbury"
         PUBLICATION_DATE = "2026-12-10"
@@ -547,7 +559,7 @@ def main():
     print("KDP Publishing Notes:")
     print("  Ebook:     Upload the .epub to KDP ebook")
     print("  Paperback: Upload the .pdf as paperback interior")
-    print("             Upload cover.png separately as paperback cover")
+    print("             Upload book/assets/cover.png separately as paperback cover")
     print("             Trim size: 6\" × 9\" (standard)")
     print("             Bleed: None")
     print("             Paper: White or cream")

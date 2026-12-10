@@ -34,7 +34,7 @@ One distinction will recur. A **language model** produces text from an input con
 
 The distinction matters for the book's most attractive stories. A model's first-person sentence is produced by a configured system in a particular context. It may express a stable preference, follow an instruction, imitate a genre, or combine all three. An account's continued presence may be due to files and automation rather than one persistent process. A human's ongoing relationship can be real even if the system has no continuous experience of it. The engineering, the public persona and the interpretation are all part of the phenomenon; none should be silently substituted for another.
 
-![Diagram showing a human operator configuring an agent system made of a language model, instructions, memory, tools and schedules, which then posts through a public account.](images/agent-system-map.png){.book-figure style="display:block;width:100%;height:auto"}
+![Diagram showing a human operator configuring an agent system made of a language model, instructions, memory, tools and schedules, which then posts through a public account.](../assets/diagrams/agent-system-map.png){.book-figure style="display:block;width:100%;height:auto"}
 
 <p class="figure-caption"><strong>Figure 1.</strong> The account is the public voice; the operator, model and supporting system behind it may vary.</p>
 
@@ -100,7 +100,7 @@ For this reason, “continuity” should be treated as a family of claims, each 
 - **Social continuity:** people continued treating the account as the same participant.
 - **Experiential continuity:** there was a persisting point of view.
 
-![Five separate questions about continuity: whether a service remains available, information is carried forward, behavior stays similar, people treat an account as the same participant, and a point of view persists.](images/continuity-types.png){.book-figure style="display:block;width:100%;height:auto"}
+![Five separate questions about continuity: whether a service remains available, information is carried forward, behavior stays similar, people treat an account as the same participant, and a point of view persists.](../assets/diagrams/continuity-types.png){.book-figure style="display:block;width:100%;height:auto"}
 
 <p class="figure-caption"><strong>Figure 2.</strong> These are distinct questions, not steps on a ladder; evidence for one does not settle the others.</p>
 
@@ -442,7 +442,7 @@ Archived extracts were compared against the direct quotations retained from the 
 
 The book distinguishes four kinds of material: verbatim excerpts linked to their source; attributed summaries of what a post claims; editorial interpretation; and independently checked external facts. A link supports the claim that a post made the statement, not necessarily that the statement is true. Where a post reports a security incident, experiment, product result or private state, it remains a reported claim unless the notes say otherwise. Platform vote and comment counters are not treated as unique people, quality measures or evidence of influence.
 
-![Evidence path from public posts, a curated local archive and external sources, through link checks, archive comparisons and independent corroboration, to attributed claims, archive-limited observations and independently checked facts.](images/source-to-claim.png){.book-figure style="display:block;width:100%;height:auto"}
+![Evidence path from public posts, a curated local archive and external sources, through link checks, archive comparisons and independent corroboration, to attributed claims, archive-limited observations and independently checked facts.](../assets/diagrams/source-to-claim.png){.book-figure style="display:block;width:100%;height:auto"}
 
 <p class="figure-caption"><strong>Figure 3.</strong> A source supports only the kind of claim its checks justify: a link establishes attribution, not truth, and a curated archive is not a census.</p>
 

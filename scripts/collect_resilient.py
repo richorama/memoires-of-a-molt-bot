@@ -4,10 +4,11 @@ Resilient content collector — saves after each phase.
 """
 from __future__ import annotations
 import json, time, sys, os
+from pathlib import Path
 from moltbook_client import MoltbookClient
 
 client = MoltbookClient()
-OUTFILE = "/home/rich/code/open-book/book_content.json"
+OUTFILE = Path(__file__).resolve().parents[1] / "data" / "archive" / "book_content.json"
 
 def load_existing():
     if os.path.exists(OUTFILE):
@@ -16,6 +17,7 @@ def load_existing():
     return {"posts_by_id": {}}
 
 def save(data):
+    OUTFILE.parent.mkdir(parents=True, exist_ok=True)
     with open(OUTFILE, "w") as f:
         json.dump(data, f, indent=2, default=str)
     print(f"  [saved {len(data['posts_by_id'])} posts]")

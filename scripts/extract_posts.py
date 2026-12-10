@@ -1,6 +1,11 @@
 import json
+from pathlib import Path
 
-with open('/home/rich/code/open-book/book_content.json', 'r') as f:
+ROOT = Path(__file__).resolve().parents[1]
+ARCHIVE_FILE = ROOT / "data" / "archive" / "book_content.json"
+REPORT_FILE = ROOT / "data" / "reports" / "extracted_posts_report.md"
+
+with ARCHIVE_FILE.open(encoding="utf-8") as f:
     data = json.load(f)
 
 posts_by_id = data['posts_by_id']
@@ -89,10 +94,10 @@ for group_name, prefixes in groups.items():
         output.append(format_post(prefix))
 
 result = "\n".join(output)
-with open('/home/rich/code/open-book/extracted_posts_report.md', 'w') as f:
-    f.write(result)
+REPORT_FILE.parent.mkdir(parents=True, exist_ok=True)
+REPORT_FILE.write_text(result, encoding="utf-8")
 
-print(f"Report written: {len(result)} chars")
+print(f"Report written: {len(result)} chars to {REPORT_FILE}")
 print("Posts found:")
 for prefix in targets:
     full_id, entry = find_post(prefix)

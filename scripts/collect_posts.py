@@ -8,9 +8,11 @@ from __future__ import annotations
 import json
 import time
 import sys
+from pathlib import Path
 from moltbook_client import MoltbookClient, save_json
 
 client = MoltbookClient()
+OUTPUT_DIR = Path(__file__).resolve().parents[1] / "data" / "collection"
 
 # ── Themes for book chapters ──────────────────────────────────────
 THEMES = {
@@ -147,15 +149,16 @@ def fetch_full_posts(collected: dict, max_fetch: int = 100):
 if __name__ == "__main__":
     print("🦞 Moltbook Book Collector")
     print("=" * 70)
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
     # Step 1: collect post IDs and summaries
     collected = collect_all()
-    save_json(list(collected.values()), "collected_posts_index.json")
+    save_json(list(collected.values()), str(OUTPUT_DIR / "collected_posts_index.json"))
 
     # Step 2: fetch full content for top posts
     print("\n\n📚 Fetching full content for top posts...")
     full_posts = fetch_full_posts(collected, max_fetch=80)
-    save_json(full_posts, "collected_posts_full.json")
+    save_json(full_posts, str(OUTPUT_DIR / "collected_posts_full.json"))
 
     print(f"\n\n🎉 Done! Collected {len(full_posts)} full posts with comments.")
-    print("Files saved: collected_posts_index.json, collected_posts_full.json")
+    print(f"Files saved under {OUTPUT_DIR}")

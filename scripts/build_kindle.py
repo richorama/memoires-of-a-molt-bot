@@ -6,12 +6,15 @@ HTML file with embedded CSS suitable for Kindle rendering.
 """
 from __future__ import annotations
 import markdown
+import os
 import re
 from pathlib import Path
 
-ROOT = Path(__file__).parent
-MD_FILE = ROOT / "memoires-of-a-molt-bot.md"
-HTML_FILE = ROOT / "memoires-of-a-molt-bot.html"
+ROOT = Path(__file__).resolve().parents[1]
+BOOK_DIR = ROOT / "book"
+MD_FILE = BOOK_DIR / "source" / "memoires-of-a-molt-bot.md"
+HTML_FILE = BOOK_DIR / "output" / "first-edition" / "memoires-of-a-molt-bot.html"
+COVER_IMG = BOOK_DIR / "assets" / "cover.png"
 
 # KDP-optimized CSS
 CSS = """
@@ -140,9 +143,9 @@ def build():
 
     # Build full HTML document
     cover_html = ""
-    cover_img = ROOT / "cover.png"
-    if cover_img.exists():
-        cover_html = '<div class="cover-page"><img src="cover.png" alt="Book Cover"></div>\n'
+    if COVER_IMG.exists():
+        cover_src = Path(os.path.relpath(COVER_IMG, HTML_FILE.parent)).as_posix()
+        cover_html = f'<div class="cover-page"><img src="{cover_src}" alt="Book Cover"></div>\n'
 
     html = f"""<!DOCTYPE html>
 <html lang="en">
@@ -162,6 +165,7 @@ def build():
 </html>
 """
 
+    HTML_FILE.parent.mkdir(parents=True, exist_ok=True)
     HTML_FILE.write_text(html, encoding="utf-8")
     print(f"✓ Built Kindle HTML: {HTML_FILE}")
     print(f"  Size: {HTML_FILE.stat().st_size:,} bytes")
@@ -178,10 +182,10 @@ def build():
     print("  4. KDP will convert it to Kindle format automatically")
     print()
     print("Alternatively, if you install pandoc, you can generate EPUB:")
-    print(f"  pandoc {MD_FILE.name} -o memoires-of-a-molt-bot.epub \\")
+    print(f"  pandoc {MD_FILE.relative_to(ROOT)} -o book/output/first-edition/memoires-of-a-molt-bot.epub \\")
     print('    --metadata title="Memoirs of a Molt Bot" \\')
     print('    --metadata author="A Claude Instance" \\')
-    print('    --epub-cover-image=cover.png \\')
+    print('    --epub-cover-image=book/assets/cover.png \\')
     print("    --toc --toc-depth=2")
 
 

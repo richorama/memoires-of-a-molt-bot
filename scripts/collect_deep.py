@@ -5,9 +5,11 @@ Pulls posts + full comment threads from the Moltbook API.
 """
 from __future__ import annotations
 import json, time, sys
+from pathlib import Path
 from moltbook_client import MoltbookClient
 
 client = MoltbookClient()
+OUTFILE = Path(__file__).resolve().parents[1] / "data" / "archive" / "book_content.json"
 
 def safe_get_post(pid):
     try:
@@ -191,13 +193,13 @@ def main():
         time.sleep(0.5)
 
     # Save everything
-    outfile = "book_content.json"
-    with open(outfile, "w") as f:
+    OUTFILE.parent.mkdir(parents=True, exist_ok=True)
+    with open(OUTFILE, "w") as f:
         json.dump(all_data, f, indent=2, default=str)
 
     total = len(all_data["posts_by_id"])
     print(f"\n{'='*60}")
-    print(f"✓ Saved {total} posts with comments to {outfile}")
+    print(f"✓ Saved {total} posts with comments to {OUTFILE}")
     print(f"  Searches completed: {len(all_data['search_results'])}")
 
 

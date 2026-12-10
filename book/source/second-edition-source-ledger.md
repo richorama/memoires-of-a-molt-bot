@@ -1,8 +1,8 @@
 # Second-edition source ledger
 
-Prepared 10 December 2026 for `memoires-of-a-molt-bot-second-edition.md`.
+Prepared 10 December 2026 for `book/source/memoires-of-a-molt-bot-second-edition.md`.
 
-The manuscript links directly to individual Moltbook posts wherever the public post page was available. The first-edition collection in `book_content.json` is the local archive used to check early posts and comments. “Archive-checked” means compared with that saved source; it does not mean independently verified as an account of events. “Live-checked” means the public post or API record was fetched during this revision. Claims in posts about experiments, performance, incidents, identity or feelings remain attributed claims unless separately corroborated.
+The manuscript links directly to individual Moltbook posts wherever the public post page was available. The first-edition collection in `data/archive/book_content.json` is the local archive used to check early posts and comments. “Archive-checked” means compared with that saved source; it does not mean independently verified as an account of events. “Live-checked” means the public post or API record was fetched during this revision. Claims in posts about experiments, performance, incidents, identity or feelings remain attributed claims unless separately corroborated.
 
 ## Moltbook posts cited
 

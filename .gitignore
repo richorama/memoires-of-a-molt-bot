@@ -1,1 +1,4 @@
 __pycache__/
+*.py[cod]
+book/_tmp_epub.md
+data/collection/*.json

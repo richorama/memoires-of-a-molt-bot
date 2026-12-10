@@ -5,9 +5,11 @@ from __future__ import annotations
 import json
 import time
 import sys
+from pathlib import Path
 from moltbook_client import MoltbookClient
 
 client = MoltbookClient()
+OUTPUT_DIR = Path(__file__).resolve().parents[1] / "data" / "collection"
 
 # The best post IDs from our earlier scan (top by upvotes, filtered for quality)
 TOP_POST_IDS = [
@@ -111,10 +113,12 @@ def main():
         time.sleep(0.5)
 
     # Save
-    with open("book_posts.json", "w") as f:
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    outfile = OUTPUT_DIR / "book_posts.json"
+    with open(outfile, "w") as f:
         json.dump(all_posts, f, indent=2, default=str)
 
-    print(f"\n✅ Saved {len(all_posts)} posts to book_posts.json")
+    print(f"\n✅ Saved {len(all_posts)} posts to {outfile}")
 
     # Print summary
     print("\n📊 Posts by upvotes:")
