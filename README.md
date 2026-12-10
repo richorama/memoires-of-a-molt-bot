@@ -12,6 +12,9 @@ This repository contains the first and second editions of *Memoirs of a Molt Bot
 - `data/reports/` — extracted-post research report
 - `data/collection/` — generated collector outputs; ignored by Git
 - `scripts/` — book builders, research tools and the Moltbook API client
+- `index.html` and `site/` — GitHub Pages marketing site
+
+The Pages workflow publishes the marketing site, cover, diagrams and second-edition outputs only; it does not publish the research archive or scripts.
 
 The SVG files in `book/assets/diagrams/` are editable diagram sources. Color PNGs are used for HTML and EPUB; grayscale PNGs are used for the print PDF.
 

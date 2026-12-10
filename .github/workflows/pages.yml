@@ -1,0 +1,38 @@
+name: Deploy marketing site
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble public site
+        run: |
+          mkdir -p _site/book/assets _site/book/output
+          cp index.html _site/
+          cp -r site _site/
+          cp book/assets/cover.png _site/book/assets/
+          cp -r book/assets/diagrams _site/book/assets/
+          cp -r book/output/second-edition _site/book/output/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
